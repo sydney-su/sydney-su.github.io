@@ -6,6 +6,122 @@
     <title>Sydney Su - Projects</title>
     <link href="css/shared-styles.css" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .projects-page {
+            padding: 2rem 0 3rem 0;
+        }
+
+        .projects-intro {
+            max-width: 850px;
+            margin-bottom: 2rem;
+        }
+
+        .projects-intro p {
+            font-size: 1.05rem;
+            color: #9ca3af;
+        }
+
+        .project-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .project-row {
+            display: grid;
+            grid-template-columns: 280px 1fr;
+            gap: 1.5rem;
+            background: #1f2937;
+            border: 1px solid #374151;
+            border-radius: 1rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .project-media {
+            min-height: 220px;
+            background: linear-gradient(160deg, #0f172a, #111827);
+            border-right: 1px solid #374151;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding: 1rem;
+        }
+
+        .media-badge {
+            width: 100%;
+            border: 1px solid #4b5563;
+            border-radius: 0.75rem;
+            padding: 1.25rem 1rem;
+            background: rgba(17, 24, 39, 0.65);
+        }
+
+        .media-badge i {
+            font-size: 2rem;
+            color: #10b981;
+            margin-bottom: 0.75rem;
+        }
+
+        .media-title {
+            color: #ffffff;
+            font-weight: 700;
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .media-subtitle {
+            color: #9ca3af;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .project-content {
+            padding: 1.4rem 1.5rem;
+        }
+
+        .project-content h3 {
+            margin-bottom: 0.6rem;
+            font-size: 1.35rem;
+        }
+
+        .project-meta {
+            display: inline-block;
+            font-size: 0.8rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #34d399;
+            margin-bottom: 0.9rem;
+            font-weight: 600;
+        }
+
+        .project-content p {
+            margin-bottom: 1rem;
+            color: #d1d5db;
+        }
+
+        .project-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .project-actions .btn {
+            margin: 0;
+        }
+
+        @media (max-width: 900px) {
+            .project-row {
+                grid-template-columns: 1fr;
+            }
+
+            .project-media {
+                min-height: 170px;
+                border-right: none;
+                border-bottom: 1px solid #374151;
+            }
+        }
+    </style>
 </head>
 
 <body>
@@ -21,34 +137,109 @@
         </div>
     </nav>
 
-    <div class="container">
-        <div class="content-section">
-            <h1><i class="fas fa-code"></i> My Projects</h1>
-            <p>Explore my software development and machine learning projects. Each project represents a unique challenge and learning opportunity.</p>
-            
-            <div class="buttons-container">
-                <a href="https://github.com/sydney-su/BookNexus" target="_blank" class="btn">
-                    <i class="fab fa-github"></i> BookNexus
-                </a>
-                <a href="https://github.com/sydney-su/Breast-Cancer-Classification" target="_blank" class="btn">
-                    <i class="fas fa-microscope"></i> Breast Cancer Classification
-                </a>
-                <a href="https://github.com/sydney-su/License-Plate-Recognition" target="_blank" class="btn">
-                    <i class="fas fa-camera"></i> License Plate Recognition
-                </a>
-                <a href="https://github.com/sydney-su/Neural-Network" target="_blank" class="btn">
-                    <i class="fas fa-brain"></i> Neural Network
-                </a>
-                <a href="https://github.com/sydney-su/TritonWayfinder" target="_blank" class="btn">
-                    <i class="fas fa-map-marked-alt"></i> TritonWayfinder
-                </a>
-                <a href="https://github.com/sydney-su/TritonCourseBot" target="_blank" class="btn">
-                    <i class="fas fa-robot"></i> TritonCourseBot
-                </a>
-                <a href="https://github.com/ryanyychen/cse-190-final-project" target="_blank" class="btn">
-                    <i class="fas fa-traffic-light"></i> Multi-Agent Intersection Simulation
-                </a>
-            </div>
+    <div class="container projects-page">
+        <div class="projects-intro">
+            <h1><i class="fas fa-layer-group"></i> Project Gallery</h1>
+            <p>
+                A curated set of projects across machine learning systems and developer infrastructure.
+            </p>
+        </div>
+
+        <div class="project-gallery">
+            <article class="project-row">
+                <div class="project-media">
+                    <div class="media-badge">
+                        <i class="fas fa-robot"></i>
+                        <div class="media-title">Agentic RAG Chatbot</div>
+                        <div class="media-subtitle">GenAI assistant for internal developer support</div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-meta">Agentic Workflow</span>
+                    <h3>Data-AI-Hub Agent</h3>
+                    <p>
+                        Built a GenAI assistant designed to support developers with faster
+                        issue resolution and knowledge retrieval, combining practical automation workflows
+                        with reliable deployment infrastructure.
+                    </p>
+                    <div class="project-actions">
+                        <a href="https://sydneysu.dev/data-ai-hub-agent" target="_blank" class="btn">
+                            <i class="fas fa-external-link-alt"></i> View Project
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-row">
+                <div class="project-media">
+                    <div class="media-badge">
+                        <i class="fas fa-traffic-light"></i>
+                        <div class="media-title">Multi-Agent RL</div>
+                        <div class="media-subtitle">Autonomous driving simulation with policy benchmarking</div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-meta">Reinforcement Learning</span>
+                    <h3>Multi-Agent Intersection Simulation</h3>
+                    <p>
+                        Built a multi-agent simulation in highway-env to model autonomous
+                        driving behavior at intersections. Evaluated PPO, SAC, and DQN policies with a
+                        custom reward function focused on safety and traffic efficiency.
+                    </p>
+                    <div class="project-actions">
+                        <a href="https://github.com/ryanyychen/cse-190-final-project" target="_blank" class="btn">
+                            <i class="fab fa-github"></i> View Repository
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-row">
+                <div class="project-media">
+                    <div class="media-badge">
+                        <i class="fas fa-seedling"></i>
+                        <div class="media-title">Digital Garden Ops</div>
+                        <div class="media-subtitle">Selective publishing pipeline using Quartz + VPS</div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-meta">DevOps / Self-Hosting</span>
+                    <h3>Self-Hosted Filtered Digital Garden</h3>
+                    <p>
+                        Designed an end-to-end publishing workflow that syncs Obsidian notes from GitHub,
+                        builds with Quartz, and deploys public content to a VPS using Docker, Nginx, and
+                        automated update scripts.
+                    </p>
+                    <div class="project-actions">
+                        <a href="https://notes.sydneysu.dev/tech-notes/Projects/How-to-Self-Host-a-Filtered-Digital-Garden" target="_blank" class="btn">
+                            <i class="fas fa-external-link-alt"></i> Read Project
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <article class="project-row">
+                <div class="project-media">
+                    <div class="media-badge">
+                        <i class="fas fa-shield-alt"></i>
+                        <div class="media-title">Reverse Proxy Setup</div>
+                        <div class="media-subtitle">Subdomain routing and SSL hardening with NPM</div>
+                    </div>
+                </div>
+                <div class="project-content">
+                    <span class="project-meta">Infrastructure / Security</span>
+                    <h3>Nginx Proxy Manager (NPM)</h3>
+                    <p>
+                        Configured Nginx Proxy Manager to route multiple subdomains behind a DigitalOcean Droplet VPS IP,
+                        automate SSL, and reduce attack surface by minimizing port exposure.
+                    </p>
+                    <div class="project-actions">
+                        <a href="https://notes.sydneysu.dev/tech-notes/Projects/How-to-Setup-A-Nginx-Proxy-Manager-(NPM)" target="_blank" class="btn">
+                            <i class="fas fa-external-link-alt"></i> Read Project
+                        </a>
+                    </div>
+                </div>
+            </article>
         </div>
     </div>
 </body>

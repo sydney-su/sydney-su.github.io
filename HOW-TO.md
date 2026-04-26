@@ -9,3 +9,7 @@ python3 -m http.server 8000
 
 4. Open in browser:
 http://localhost:8000 
+
+## TO-DO
+- Update hobbies: cooking, climbing, running, volleyball, dog
+- Add gallery view?
