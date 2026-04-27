@@ -11,5 +11,7 @@ python3 -m http.server 8000
 http://localhost:8000 
 
 ## TO-DO
-- Update hobbies: cooking, climbing, running, volleyball, dog
-- Add gallery view?
+- My mission and beyond the code should be aligned
+- Light/day modes
+- Last updated time/date?
+- Update hobbies: cooking, climbing, running, volleyball, dog, adventures - add gallery view?

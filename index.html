@@ -51,55 +51,111 @@
             box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
         }
         
-        .hobbies-section {
-            margin: 4rem 0;
-        }
-        
-        .hobbies-grid {
+        .hobby-gallery {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 2rem;
-            margin: 2rem 0;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
         }
-        
-        .hobby-card {
-            background-color: #1f2937;
+
+        .hobby-tile {
+            background: #1f2937;
+            border: 1px solid #374151;
             border-radius: 1rem;
-            padding: 2rem;
+            padding: 1rem;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
             text-align: center;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            border: 2px solid transparent;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            aspect-ratio: 1 / 1;
         }
-        
-        .hobby-card:hover {
-            transform: translateY(-5px);
+
+        .hobby-tile:hover {
             border-color: #10b981;
-            box-shadow: 0 15px 35px rgba(16, 185, 129, 0.2);
+            transform: translateY(-2px);
+            transition: transform 0.2s ease, border-color 0.2s ease;
         }
-        
-        .hobby-icon {
-            width: 80px;
-            height: 80px;
-            margin: 0 auto 1rem auto;
-            background: #374151;
-            border-radius: 50%;
+
+        .hobby-media {
+            background: linear-gradient(160deg, #0f172a, #111827);
+            border: 1px solid #374151;
+            border-radius: 0.75rem;
+            position: relative;
+            overflow: hidden;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 2rem;
+            text-align: center;
+            padding: 0;
+            margin-bottom: 0.8rem;
+            min-height: 170px;
+        }
+
+        .hobby-media::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            height: 55%;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.65), rgba(0, 0, 0, 0));
+            pointer-events: none;
+        }
+
+        .hobby-badge {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.8rem;
+        }
+
+        .hobby-badge i {
+            font-size: 1.9rem;
             color: #10b981;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.7));
         }
-        
+
+        .hobby-photo {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
         .hobby-title {
-            font-size: 1.2rem;
-            font-weight: 600;
             color: #ffffff;
-            margin-bottom: 0.5rem;
+            font-weight: 700;
+            font-size: 1.05rem;
+            position: absolute;
+            left: 0.5rem;
+            right: 0.5rem;
+            bottom: 0.55rem;
+            z-index: 2;
+            text-shadow: 0 2px 6px rgba(0, 0, 0, 0.9);
+            -webkit-text-stroke: 0.4px rgba(16, 185, 129, 0.8);
         }
-        
+
+        .hobby-content {
+            padding: 0 0.3rem 0.2rem 0.3rem;
+        }
+
+        .hobby-meta {
+            display: inline-block;
+            font-size: 0.78rem;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+            color: #34d399;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+        }
+
         .hobby-desc {
-            color: #9ca3af;
-            font-size: 0.9rem;
+            color: #d1d5db;
+            margin: 0;
+            font-size: 0.92rem;
         }
         
         .cta-section {
@@ -170,6 +226,16 @@
             .cta-section {
                 padding: 2rem;
             }
+
+            .hobby-gallery {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 540px) {
+            .hobby-gallery {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
@@ -220,44 +286,81 @@
         </div>
 
         <!-- Hobbies Section -->
-        <div class="hobbies-section">
-            <h2 style="text-align: center;">Beyond the Code</h2>
-            <p style="text-align: center; margin-bottom: 2rem; color: #9ca3af;">
-                When I'm not at my computer, you'll find me pursuing these passions:
-            </p>
+        <div class="card">
+            <h2><i class="fas fa-target"></i> Beyond Tech</h2>
             
-            <div class="hobbies-grid">
-                <div class="hobby-card">
-                    <div class="hobby-icon">
-                        <i class="fas fa-utensils"></i>
+            <div class="hobby-gallery">
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/food.png" alt="Cooking dishes" class="hobby-photo">
+                            <div class="hobby-title">Cooking</div>
+                        </div>
                     </div>
-                    <div class="hobby-title">Cooking</div>
-                    <div class="hobby-desc">Experimenting and cooking delicious meals</div>
-                </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Home chef who loves cooking and sharing meals with friends and family.</p>
+                    </div>
+                </article>
                 
-                <div class="hobby-card">
-                    <div class="hobby-icon">
-                        <i class="fas fa-running"></i>
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/climbing.png" alt="Climbing group photo" class="hobby-photo">
+                            <div class="hobby-title">Climbing</div>
+                        </div>
                     </div>
-                    <div class="hobby-title">Running</div>
-                    <div class="hobby-desc">Staying active and pursing my marathon ambitions</div>
-                </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Climber who enjoys the challenge and community of indoor bouldering.</p>
+                    </div>
+                </article>
                 
-                <div class="hobby-card">
-                    <div class="hobby-icon">
-                        <i class="fas fa-volleyball-ball"></i>
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/running.png" alt="Running photo" class="hobby-photo">
+                            <div class="hobby-title">Running</div>
+                        </div>
                     </div>
-                    <div class="hobby-title">Volleyball</div>
-                    <div class="hobby-desc">Having fun while engaging in competitive volleyball</div>
-                </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Runner with ironman ambitions who enjoys the peace and reflection of long runs.</p>
+                    </div>
+                </article>
                 
-                <div class="hobby-card">
-                    <div class="hobby-icon">
-                        <i class="fas fa-dog"></i>
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/volleyball.png" alt="Volleyball collage" class="hobby-photo">
+                            <div class="hobby-title">Volleyball</div>
+                        </div>
                     </div>
-                    <div class="hobby-title">Dog Adventures</div>
-                    <div class="hobby-desc">Goofing around with my dog, Pepper</div>
-                </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Collegiate volleyball captain and youth volleyball coach, now playing recreationally.</p>
+                    </div>
+                </article>
+
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/pepper.png" alt="Pepper photo" class="hobby-photo">
+                            <div class="hobby-title">Pepper</div>
+                        </div>
+                    </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Playing with Pepper, my 2-year old German Shepherd/Border Collie shelter pup.</p>
+                    </div>
+                </article>
+
+                <article class="hobby-tile">
+                    <div class="hobby-media">
+                        <div class="hobby-badge">
+                            <img src="images/community.png" alt="Community photo" class="hobby-photo">
+                            <div class="hobby-title">Community Leader</div>
+                        </div>
+                    </div>
+                    <div class="hobby-content">
+                        <p class="hobby-desc">Church leader and volunteer at shelters, kitchens, and other community spaces.</p>
+                    </div>
+                </article>
             </div>
         </div>
 
