@@ -4,36 +4,38 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sydney Su - Resume Infographic</title>
-    <link href="css/shared-styles.css?v=20260427" rel="stylesheet" type="text/css" />
+    <link href="css/shared-styles.css?v=20261223" rel="stylesheet" type="text/css" />
     <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        /* Match the shared site palette */
+        tailwind.config = { theme: { extend: { colors: { gray: { 700: '#243038', 800: '#12181c' } } } } };
+    </script>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         body {
             font-family: 'Inter', sans-serif;
-            background-color: #111827; /* Dark Gray Background */
+            background-color: #0b0f12; /* Dark Gray Background */
         }
+        .timeline-item {
+            position: relative;
+        }
+
         .timeline-item::before {
             content: '';
             position: absolute;
-            left: -2.6rem;
-            top: 0.8rem;
+            left: calc(-2.5rem - 1px);
+            top: 0.875rem;
             width: 1.25rem;
             height: 1.25rem;
+            transform: translateX(-50%);
             border-radius: 50%;
-            background-color: #036d4b; /* Emerald-600 */
-            border: 4px solid #1f2937; /* Gray-800 */
+            background-color: #10b981;
+            border: 4px solid #12181c;
         }
-        
+
         .resume-page {
             padding: 2rem 0 3rem 0;
-        }
-        
-        /* Remove timeline dot for specific items */
-        .timeline-item.no-dot::before {
-            content: none !important;
-            display: none !important;
-            visibility: hidden !important;
         }
     </style>
 </head>
@@ -54,12 +56,12 @@
     <div class="site-container resume-page">
         
         <!-- Header Section -->
-        <header class="flex flex-col md:flex-row items-center mb-16">
-            <img src="images/profilepic.png" alt="Sydney Su" class="w-32 h-32 rounded-full border-4 border-emerald-600 object-cover mb-4 md:mb-0 md:mr-8">
+        <header class="flex flex-col md:flex-row items-start md:items-center mb-16">
+            <img src="images/profilepic.webp" fetchpriority="high" alt="Sydney Su" class="w-32 h-32 rounded-full border-4 border-emerald-600 object-cover mb-4 md:mb-0 md:mr-8">
             <div>
                 <h1 class="text-4xl md:text-5xl font-bold text-white">Sydney Su</h1>
                 <p class="text-xl text-emerald-500 mt-1">Software Engineer at Rivian & Volkswagen Group Technologies</p>
-                <div class="flex space-x-4 mt-4 text-gray-400">
+                <div class="flex flex-wrap gap-x-4 gap-y-2 mt-4 text-gray-400">
                     <a href="mailto:me@sydneysu.dev" class="hover:text-emerald-500 transition-colors"><i class="fas fa-envelope"></i> me@sydneysu.dev</a>
                     <a href="https://www.linkedin.com/in/sydney-c-su/" target="_blank" class="hover:text-emerald-500 transition-colors"><i class="fab fa-linkedin"></i> sydney-c-su</a>
                     <a href="https://www.github.com/sydney-su" target="_blank" class="hover:text-emerald-500 transition-colors"><i class="fab fa-github"></i> sydney-su</a>
@@ -126,7 +128,7 @@
                 <h2 class="text-2xl font-bold text-white border-b-2 border-emerald-600 pb-2 mb-6"><i class="fas fa-briefcase mr-2"></i>Professional Experience</h2>
                 <div class="relative border-l-2 border-gray-700 pl-10 space-y-10">
                     <!-- Current Rivian Role -->
-                    <div class="timeline-item no-dot">
+                    <div class="timeline-item">
                         <div class="flex items-center space-x-4">
                             <img src="images/rivian_vw_group_logo.jpeg" alt="Rivian Logo" class="w-12 h-12 rounded-lg object-cover">
                             <div>
@@ -147,7 +149,7 @@
                         </ul>
                     </div>
                     <!-- Rivian Experience -->
-                    <div class="timeline-item no-dot">
+                    <div class="timeline-item">
                         <div class="flex items-center space-x-4">
                             <img src="images/rivian_vw_group_logo.jpeg" alt="Rivian Logo" class="w-12 h-12 rounded-lg object-cover">
                             <div>
@@ -234,5 +236,6 @@
             nav.classList.toggle('scrolled', window.scrollY > 20);
         });
     </script>
+    <script src="js/background.js"></script>
 </body>
 </html>

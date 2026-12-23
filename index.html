@@ -4,53 +4,72 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Sydney Su - Home</title>
-    <link href="css/shared-styles.css?v=20260427" rel="stylesheet" type="text/css" />
+    <link href="css/shared-styles.css?v=20261223" rel="stylesheet" type="text/css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         .hero-section {
-            text-align: center;
-            padding: 4rem 0 2rem 0;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) 320px;
+            gap: 4rem;
+            align-items: center;
+            padding: 4.5rem 0 4rem 0;
         }
-        
+
+        .hero-section h1 {
+            font-size: 3.25rem;
+            line-height: 1.1;
+            margin-bottom: 1.5rem;
+        }
+
         .hero-image {
-            width: 200px;
-            height: 200px;
-            border-radius: 50%;
-            border: 4px solid #10b981;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 4 / 5;
+            border-radius: 0.5rem;
             object-fit: cover;
             object-position: center 30%;
-            margin: 0 auto 2rem auto;
             display: block;
-            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+            background: #12181c;
+            box-shadow: 14px 14px 0 -1px #0b0f12, 14px 14px 0 0 #10b981;
         }
-        
+
         .intro-text {
-            font-size: 1.3rem;
-            line-height: 1.8;
-            max-width: 800px;
-            margin: 0 auto 3rem auto;
-            color: #d1d5db;
+            font-size: 1.2rem;
+            line-height: 1.7;
+            max-width: 38rem;
+            margin-bottom: 1rem;
         }
-        
-        .tech-interests {
-            display: flex;
-            justify-content: center;
-            gap: 2rem;
+
+        .hero-facts {
             margin: 2rem 0;
+            max-width: 38rem;
+            border-top: 1px solid #243038;
+        }
+
+        .hero-facts div {
+            display: grid;
+            grid-template-columns: 7rem 1fr;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #243038;
+        }
+
+        .hero-facts dt {
+            font-family: var(--font-mono);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            color: #34d399;
+        }
+
+        .hero-links {
+            display: flex;
             flex-wrap: wrap;
+            gap: 0.75rem;
         }
-        
-        .tech-item {
-            background: linear-gradient(135deg, #10b981, #059669);
-            padding: 1rem 1.5rem;
-            border-radius: 1rem;
-            color: white;
-            font-weight: 600;
-            text-align: center;
-            min-width: 150px;
-            box-shadow: 0 4px 15px rgba(16, 185, 129, 0.3);
+
+        .hero-links .btn {
+            margin: 0;
         }
-        
+
         .hobby-gallery {
             display: grid;
             grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -59,8 +78,8 @@
         }
 
         .hobby-tile {
-            background: #1f2937;
-            border: 1px solid #374151;
+            background: #12181c;
+            border: 1px solid #243038;
             border-radius: 1rem;
             padding: 1rem;
             box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
@@ -77,8 +96,8 @@
         }
 
         .hobby-media {
-            background: linear-gradient(160deg, #0f172a, #111827);
-            border: 1px solid #374151;
+            background: linear-gradient(160deg, #0f1518, #0b0f12);
+            border: 1px solid #243038;
             border-radius: 0.75rem;
             position: relative;
             overflow: hidden;
@@ -158,7 +177,7 @@
         }
         
         .cta-section {
-            background: linear-gradient(135deg, #1f2937, #374151);
+            background: linear-gradient(135deg, #12181c, #243038);
             border-radius: 1.5rem;
             padding: 3rem;
             text-align: center;
@@ -205,19 +224,25 @@
         }
         
         @media (max-width: 768px) {
-            .hero-image {
-                width: 150px;
-                height: 150px;
+            .hero-section {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding: 3rem 0;
             }
-            
+
+            .hero-section h1 {
+                font-size: 2.25rem;
+            }
+
+            .hero-image {
+                order: -1;
+                width: 200px;
+            }
+
             .intro-text {
                 font-size: 1.1rem;
             }
-            
-            .tech-interests {
-                gap: 1rem;
-            }
-            
+
             .quick-stats {
                 gap: 2rem;
             }
@@ -234,6 +259,14 @@
         @media (max-width: 540px) {
             .hobby-gallery {
                 grid-template-columns: 1fr;
+            }
+
+            .hobby-tile {
+                aspect-ratio: auto;
+            }
+
+            .hero-section h1 {
+                font-size: clamp(1.5rem, 8vw, 2.25rem);
             }
         }
     </style>
@@ -255,44 +288,45 @@
     <div class="site-container">
         <!-- Hero Section -->
         <div class="hero-section">
-            <img src="images/profilepic.png" alt="Sydney Su" class="hero-image">
-            <h1>Hi, I'm <span style="color: #10b981;">Sydney</span>! 👋</h1>
-            <p class="intro-text">
-                I'm a Software Engineer at Rivian &amp; Volkswagen Group Technologies and a mission-driven
-                engineer dedicated to using technology to serve my community.
-            </p>
-            
-            <div class="tech-interests">
-                <div class="tech-item">
-                    <i class="fas fa-brain"></i><br>Machine Learning
-                </div>
-                <div class="tech-item">
-                    <i class="fas fa-chart-line"></i><br>Data Analysis
-                </div>
-                <div class="tech-item">
-                    <i class="fas fa-code"></i><br>Software Engineering
+            <div>
+                <h1>Hi, I'm <span style="color: #10b981;">Sydney</span>! 👋</h1>
+                <p class="intro-text">
+                    I'm a software engineer at Rivian &amp; Volkswagen Group Technologies. On the Core Data Platform team, I build AI tooling, automation, and infrastructure for over 5,000 users, saving the company hundreds of thousands of dollars a year.
+                </p>
+                <p class="intro-text">
+                    I'm driven, detail-oriented, and a builder at heart. When I see a problem, I fix it, and I'd rather put a working version in front of people than wait for someone to hand me a plan.
+                </p>
+                <dl class="hero-facts">
+                    <div><dt>focus</dt><dd>machine learning, data, software engineering</dd></div>
+                    <div><dt>studied</dt><dd>computer science, UC San Diego</dd></div>
+                    <div><dt>off hours</dt><dd>volleyball, climbing, long runs, and cooking</dd></div>
+                </dl>
+                <div class="hero-links">
+                    <a href="projects.html" class="btn">See what I've built</a>
+                    <a href="resume.html" class="btn btn-secondary">Read my resume</a>
                 </div>
             </div>
+            <img src="images/profilepic.webp" alt="Sydney Su" class="hero-image" width="720" height="765" fetchpriority="high">
         </div>
 
         <!-- Professional Mission -->
         <div class="card">
-            <h2><i class="fas fa-target"></i> My Mission</h2>
-            <p style="font-size: 1.1rem; text-align: center;">
-                Whether through professional work or personal projects, I'm always eager to learn, build, and collaborate.<br>
+            <h2>My Mission</h2>
+            <p style="font-size: 1.1rem; margin-bottom: 0;">
+                Whether through professional work or personal projects, I'm always eager to learn, build, and collaborate.
                 I believe in using technology as a force for good and am committed to making a positive impact in everything I do.
             </p>
         </div>
 
         <!-- Hobbies Section -->
         <div class="card">
-            <h2><i class="fas fa-target"></i> Beyond Tech</h2>
+            <h2>Beyond Tech</h2>
             
             <div class="hobby-gallery">
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/food.png" alt="Cooking dishes" class="hobby-photo">
+                            <img src="images/food.webp" alt="Cooking dishes" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Cooking</div>
                         </div>
                     </div>
@@ -304,7 +338,7 @@
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/climbing.png" alt="Climbing group photo" class="hobby-photo">
+                            <img src="images/climbing.webp" alt="Climbing group photo" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Climbing</div>
                         </div>
                     </div>
@@ -316,7 +350,7 @@
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/running.png" alt="Running photo" class="hobby-photo">
+                            <img src="images/running.webp" alt="Running photo" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Running</div>
                         </div>
                     </div>
@@ -328,7 +362,7 @@
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/volleyball.png" alt="Volleyball collage" class="hobby-photo">
+                            <img src="images/volleyball.webp" alt="Volleyball collage" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Volleyball</div>
                         </div>
                     </div>
@@ -340,7 +374,7 @@
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/pepper.png" alt="Pepper photo" class="hobby-photo">
+                            <img src="images/pepper.webp" alt="Pepper photo" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Pepper</div>
                         </div>
                     </div>
@@ -352,7 +386,7 @@
                 <article class="hobby-tile">
                     <div class="hobby-media">
                         <div class="hobby-badge">
-                            <img src="images/community.png" alt="Community photo" class="hobby-photo">
+                            <img src="images/community.webp" alt="Community photo" class="hobby-photo" width="800" height="800" loading="lazy">
                             <div class="hobby-title">Community Leader</div>
                         </div>
                     </div>
@@ -370,5 +404,6 @@
             nav.classList.toggle('scrolled', window.scrollY > 20);
         });
     </script>
+    <script src="js/background.js"></script>
 </body>
 </html>

@@ -1,7 +1,7 @@
 /* === Sydney Su - Shared Dark Theme Styles === */
 
 /* Import Google Fonts */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap');
 
 /* Global Reset */
 * {
@@ -13,12 +13,21 @@
 :root {
     --site-max-width: 1200px;
     --site-gutter: 2rem;
+    --font-mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+}
+
+/* Digit texture drawn by js/background.js */
+.digit-field {
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
 }
 
 /* Body Styling */
 body {
     font-family: 'Inter', sans-serif;
-    background-color: #111827; /* Dark Gray Background */
+    background-color: #0b0f12; /* Dark Gray Background */
     color: #d1d5db; /* Gray-300 text */
     min-height: 100vh;
     padding-top: 76px;
@@ -26,10 +35,10 @@ body {
 
 /* Navigation Styles */
 nav {
-    background-color: rgba(17, 24, 39, 0.75);
+    background-color: rgba(11, 15, 18, 0.75);
     backdrop-filter: blur(14px);
     -webkit-backdrop-filter: blur(14px);
-    border-bottom: 1px solid rgba(55, 65, 81, 0.5);
+    border-bottom: 1px solid rgba(36, 48, 56, 0.5);
     padding: 1rem 0;
     position: fixed;
     top: 0;
@@ -40,7 +49,7 @@ nav {
 }
 
 nav.scrolled {
-    background-color: rgba(17, 24, 39, 0.92);
+    background-color: rgba(11, 15, 18, 0.92);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.4);
 }
 
@@ -53,6 +62,7 @@ nav.scrolled {
 }
 
 .nav-brand {
+    font-family: var(--font-mono);
     font-size: 1.25rem;
     font-weight: 700;
     color: #ffffff;
@@ -72,10 +82,11 @@ nav.scrolled {
 }
 
 .nav-links a {
+    font-family: var(--font-mono);
     color: #9ca3af;
     text-decoration: none;
     font-weight: 500;
-    font-size: 0.95rem;
+    font-size: 0.875rem;
     transition: color 0.2s ease;
     position: relative;
 }
@@ -120,6 +131,12 @@ nav.scrolled {
 }
 
 /* Headings */
+h1,
+h2 {
+    font-family: var(--font-mono);
+    letter-spacing: -0.03em;
+}
+
 h1 {
     font-size: 2.5rem;
     font-weight: 700;
@@ -160,8 +177,9 @@ p {
 
 /* Cards */
 .card {
-    background-color: #1f2937; /* Gray-800 */
-    border-radius: 0.75rem;
+    background-color: #12181c; /* Gray-800 */
+    border: 1px solid #243038;
+    border-radius: 0.5rem;
     padding: 1.5rem;
     margin-bottom: 1.5rem;
     box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1);
@@ -189,12 +207,12 @@ p {
 }
 
 .btn-secondary {
-    background-color: #374151; /* Gray-700 */
+    background-color: #243038; /* Gray-700 */
     color: #d1d5db;
 }
 
 .btn-secondary:hover {
-    background-color: #4b5563; /* Gray-600 */
+    background-color: #34434d; /* Gray-600 */
 }
 
 /* Grid Layout */
